@@ -1,0 +1,8 @@
+jobs:
+  slow:
+    command: sleep 5; echo 'UNEXPECTED slow finished'
+  failure:
+    command: sleep 0.3; exit 7
+  finish:
+    command: echo 'UNEXPECTED finish started'
+    depends_on: [slow, failure]

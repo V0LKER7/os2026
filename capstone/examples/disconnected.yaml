@@ -1,0 +1,5 @@
+jobs:
+  left:
+    command: echo 'UNEXPECTED left'
+  right:
+    command: echo 'UNEXPECTED right'

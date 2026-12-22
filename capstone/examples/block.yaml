@@ -1,0 +1,7 @@
+jobs:
+  'first':
+    command: "echo first" # comment
+  last:
+    command: 'echo last'
+    depends_on:
+      - "first"

@@ -1,0 +1,12 @@
+jobs:
+  start:
+    command: echo 'UNEXPECTED start'
+  a:
+    command: echo a
+    depends_on: [start, b]
+  b:
+    command: echo b
+    depends_on: [a]
+  finish:
+    command: echo finish
+    depends_on: [b]

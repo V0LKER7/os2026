@@ -1,1 +1,10 @@
 *.out
+.build/
+.DS_Store
+Thumbs.db
+~$*.docx
+*.o
+*.obj
+*.so
+*.dylib
+*.exe

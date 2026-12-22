@@ -1,0 +1,12 @@
+jobs:
+  prepare:
+    command: echo prepare
+  left:
+    command: sleep 1; echo left
+    depends_on: [prepare]
+  right:
+    command: sleep 1; echo right
+    depends_on: [prepare]
+  finish:
+    command: echo finish
+    depends_on: [left, right]

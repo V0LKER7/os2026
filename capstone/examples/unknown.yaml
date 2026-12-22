@@ -1,0 +1,6 @@
+jobs:
+  first:
+    command: echo first
+  last:
+    command: echo last
+    depends_on: [unknown]
