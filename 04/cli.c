@@ -18,7 +18,6 @@ static int write_all(int fd, const char *data, size_t length)
 int cli_write_text(int fd, const char *text)
 {
     size_t length = 0;
-    /* Keep an optimizing compiler from replacing the scan with strlen. */
     const volatile char *bytes = text;
     while (bytes[length] != '\0') ++length;
     return write_all(fd, text, length);

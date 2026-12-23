@@ -34,7 +34,6 @@ static bool tail(const std::string &s, Size p)
     return p == s.size() || s[p] == '#';
 }
 
-// Read one plain or quoted scalar in this schema's YAML subset.
 static bool scalar(const std::string &s, Size &p, std::string &value, bool inline_list = false)
 {
     skip_space(s, p);

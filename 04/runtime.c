@@ -22,7 +22,6 @@ static int resolve(void *handle, const char *name, operation *out)
         cli_write_text(STDERR_FILENO, "\n");
         return -1;
     }
-    /* POSIX dlsym provides a pointer usable as the requested function type. */
     unsigned char *destination = (unsigned char *)out;
     const unsigned char *source = (const unsigned char *)&symbol;
     for (size_t i = 0; i < sizeof(symbol); ++i) destination[i] = source[i];

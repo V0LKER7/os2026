@@ -95,7 +95,6 @@ static bool run(const std::vector<Job> &jobs, Size limit, std::string &error)
             if (child < 0) { error = "fork failed (errno " + decimal(errno) + ")"; return false; }
             if (child == 0) run_child(jobs[index]);
             active.jobs.push_back({child, index});
-            // Parent and child both establish the group, closing the startup race.
             if (setpgid(child, child) < 0 && errno != EACCES && errno != ESRCH) {
                 const int code = errno;
                 kill(child, SIGKILL);
